@@ -1,0 +1,59 @@
+# ═══════════════════════════════════════════════════════════════
+#   KG-Terminal v2  ─  Ghostty config for k-Grid / Keigo Ikeda
+#   code with intention.
+#
+#   設計書: dev/ghostty/ghostty-custom-design.md
+#   原則:   デフォルトが正しい行は書かない (P3)
+#           Ctrl キーはアプリのもの、Ghostty 操作は Cmd 系 (P2)
+#   v1 の復元: cp config.v1.backup config
+# ═══════════════════════════════════════════════════════════════
+
+config-file = theme.conf
+config-file = keybinds.conf
+
+# ─── Scrollback ────────────────────────────────────────────────
+# 【重要】単位はバイト（v1 の 50000 は 50KB＝数百行しか残らなかった）。
+# AIエージェントの長出力に備え 100MB。遅延確保のため未使用分のコストはゼロ。
+scrollback-limit = 100000000
+
+# ─── Shell integration ─────────────────────────────────────────
+# cursor: プロンプトでカーソル形状を自動変更 / sudo: sudo 後も統合維持
+# title: タイトル自動更新 / path: OSC 7 で cwd 追跡（新タブが同じ場所で開く）
+# ssh-*: SSH 先へ環境変数と terminfo を伝播
+shell-integration = detect
+shell-integration-features = cursor,sudo,title,path,ssh-env,ssh-terminfo
+
+# ─── macOS ─────────────────────────────────────────────────────
+macos-titlebar-style = tabs
+macos-titlebar-proxy-icon = visible
+# 左 Option のみ Alt 化（Claude Code の Alt 系操作に必須）。
+# 右 Option は記号入力用に温存 — Ghostty 作者 Mitchell と同設定。
+macos-option-as-alt = left
+macos-non-native-fullscreen = visible-menu
+
+# ─── セッション保護 ────────────────────────────────────────────
+# ※ Ghostty は行末コメントを値の一部として解釈する。コメントは必ず行頭に。
+# 再起動でタブ/ウィンドウ配置を復元
+window-save-state = always
+# プロセス実行中のみ確認（always は過剰）
+confirm-close-surface = true
+quit-after-last-window-closed = false
+# 自動更新の再起動で走行中エージェントを失わない（通知のみ受けて手動適用）
+auto-update = check
+
+# ─── マウス・クリップボード ────────────────────────────────────
+mouse-hide-while-typing = true
+copy-on-select = clipboard
+# clipboard-paste-protection は既定で有効のまま（複数行ペーストの保護）
+
+# ─── 通知 ──────────────────────────────────────────────────────
+# 非フォーカス時、5秒超のコマンド完了を通知。
+# no-bell: Claude Code のビープで集中が切れるのを防ぐ（音なし・通知のみ）
+notify-on-command-finish = unfocused
+notify-on-command-finish-action = no-bell,notify
+
+# ─── Quick Terminal ────────────────────────────────────────────
+# cmd+@ でどのアプリからでもエージェント状態を確認（keybinds.conf）
+quick-terminal-position = top
+# 監視に常用するなら false へ（フォーカスを外しても隠れなくなる）
+quick-terminal-autohide = true

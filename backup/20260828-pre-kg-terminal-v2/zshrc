@@ -1,0 +1,74 @@
+# ─── MySQL 5.7 ─────────────────────────────────────────────────
+export PATH="/usr/local/opt/mysql@5.7/bin:$PATH"
+if [[ -s "${ZDOTDIR:-$HOME}/.zprezto/init.zsh" ]]; then
+  source "${ZDOTDIR:-$HOME}/.zprezto/init.zsh"
+fi
+export PATH="$HOME/.rbenv/bin:$PATH"
+if which rbenv > /dev/null; then eval "$(rbenv init -)";fi
+eval "$(nodenv init -)"
+
+# nodenvで設定されるのでnvmは利用しない
+# export NVM_DIR="$HOME/.nvm"
+# [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
+# [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
+# export PATH="/Users/ikedakeigo/.nvm/versions/node/v14.17.1/bin:$PATH"
+
+# bun completions
+[ -s "/Users/ikedakeigo/.bun/_bun" ] && source "/Users/ikedakeigo/.bun/_bun"
+
+# bun
+export BUN_INSTALL="$HOME/.bun"
+export PATH="$BUN_INSTALL/bin:$PATH"
+
+# >>> conda initialize (lazy) >>>
+# 起動高速化のための遅延読み込み。
+#   * python / pip は base を使えるよう PATH だけ即時に通す。
+#   * 重い hook 初期化 (Python起動 ≈0.5s) は `conda` を初めて呼んだ時に実行。
+# 元の `conda init` 生成ブロックはこのファイル末尾に #KG-ORIG として保存済み。
+export PATH="/opt/anaconda3/bin:$PATH"
+conda() {
+    unset -f conda
+    __conda_setup="$('/opt/anaconda3/bin/conda' 'shell.zsh' 'hook' 2> /dev/null)"
+    if [ $? -eq 0 ]; then
+        eval "$__conda_setup"
+    else
+        [ -f "/opt/anaconda3/etc/profile.d/conda.sh" ] && . "/opt/anaconda3/etc/profile.d/conda.sh"
+    fi
+    unset __conda_setup
+    conda "$@"
+}
+# <<< conda initialize (lazy) <<<
+
+
+# Added by Antigravity
+export PATH="/Users/ikedakeigo/.antigravity/antigravity/bin:$PATH"
+export PATH="$HOME/.local/bin:$PATH"
+
+# ─── Secrets (APIキー・トークン等は別ファイルに分離) ───────────
+# 実体は ~/.config/secrets.zsh (chmod 600 / git管理外)。
+[[ -f "$HOME/.config/secrets.zsh" ]] && source "$HOME/.config/secrets.zsh"
+
+# KG-Nocturne
+# 起動時のスプラッシュ(K-GRIDロゴ)を非表示にする。再表示したい場合は次行を削除。
+export KG_NO_SPLASH=1
+[[ -f "$HOME/.config/kg-nocturne/kg-nocturne.zsh" ]] && source "$HOME/.config/kg-nocturne/kg-nocturne.zsh"
+eval "$(starship init zsh)"
+
+# ─────────────────────────────────────────────────────────────────
+# #KG-ORIG : 元の eager な conda init ブロック (revert 用に保存)
+# 遅延読み込みをやめて元に戻したい時は、上部の "conda initialize (lazy)"
+# ブロックを削除し、以下のコメントを外してください。
+# ─────────────────────────────────────────────────────────────────
+# # >>> conda initialize >>>
+# __conda_setup="$('/opt/anaconda3/bin/conda' 'shell.zsh' 'hook' 2> /dev/null)"
+# if [ $? -eq 0 ]; then
+#     eval "$__conda_setup"
+# else
+#     if [ -f "/opt/anaconda3/etc/profile.d/conda.sh" ]; then
+#         . "/opt/anaconda3/etc/profile.d/conda.sh"
+#     else
+#         export PATH="/opt/anaconda3/bin:$PATH"
+#     fi
+# fi
+# unset __conda_setup
+# # <<< conda initialize <<<

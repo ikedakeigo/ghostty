@@ -1,0 +1,30 @@
+# KG-Terminal v2 — delta (git diff viewer) の設定
+#
+# 適用方法 A: ~/.gitconfig に取り込む
+#   git config --global include.path "<このリポジトリ>/git/delta.gitconfig"
+#
+# 適用方法 B: 個別に設定する
+#   git config --global core.pager "delta"
+#   git config --global interactive.diffFilter "delta --color-only"
+#   git config --global delta.navigate true
+#   git config --global delta.line-numbers true
+#   git config --global delta.dark true
+#   git config --global delta.syntax-theme "Nord"
+#   git config --global merge.conflictstyle "zdiff3"
+
+[core]
+	pager = delta
+
+[interactive]
+	diffFilter = delta --color-only
+
+[delta]
+	# n / N でファイル間をジャンプ
+	navigate = true
+	line-numbers = true
+	dark = true
+	syntax-theme = Nord
+
+[merge]
+	# 衝突時に「共通の祖先」も表示する。どちらが何を変えたか判別しやすい
+	conflictstyle = zdiff3

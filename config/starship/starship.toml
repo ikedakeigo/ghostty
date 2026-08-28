@@ -1,0 +1,140 @@
+# ═══════════════════════════════════════════════════════════════
+#   KG-Nocturne  ─  Starship prompt for k-Grid / Keigo Ikeda
+# ═══════════════════════════════════════════════════════════════
+
+# ─── プロンプト全体構成 ────────────────────────────────────────
+# 1行目: [KG] ディレクトリ  git  node  bun  python  claude   ← Claude動作中だけ右に出る
+# 2行目: ❯ (入力)
+add_newline = false
+command_timeout = 1000
+
+format = """
+$custom\
+$directory\
+$git_branch\
+$git_status\
+$nodejs\
+$bun\
+$python\
+$rust\
+$package\
+$fill\
+$custom_claude\
+$time\
+$line_break\
+$character"""
+
+right_format = """$cmd_duration"""
+
+# ─── KGバッジ (左端の k-Grid マーク) ───────────────────────────
+[custom.kg_badge]
+disabled = true
+when = "true"
+command = 'printf "KG"'
+format = "[ 🦸🏻‍♂️ ](bold #FFB454)[$output](bold #00D9FF) "
+shell = ["sh", "--norc", "--noprofile"]
+
+# ─── ディレクトリ ──────────────────────────────────────────────
+[directory]
+disabled = true
+style = "bold #E8E6E3"
+truncation_length = 3
+truncation_symbol = "…/"
+home_symbol = "~"
+read_only = " "
+read_only_style = "#FB7185"
+format = "[$path]($style)[$read_only]($read_only_style) "
+
+[directory.substitutions]
+"Documents" = " "
+"Downloads" = " "
+"Desktop" = " "
+"仕事_Work" = " WORK"
+"k-Grid" = " "
+
+# ─── Git ───────────────────────────────────────────────────────
+[git_branch]
+symbol = " "
+style = "bold #FF6B9D"
+format = "[$symbol$branch]($style) "
+
+[git_status]
+style = "#FFB454"
+format = "([\\[$all_status$ahead_behind\\]]($style) )"
+conflicted = "="
+ahead = "⇡${count}"
+behind = "⇣${count}"
+diverged = "⇕⇡${ahead_count}⇣${behind_count}"
+untracked = "?${count}"
+stashed = "$${count}"
+modified = "!${count}"
+staged = "+${count}"
+renamed = "»${count}"
+deleted = "✘${count}"
+
+# ─── Node.js (Next.js使い必須) ─────────────────────────────────
+[nodejs]
+disabled = true
+symbol = " "
+style = "#4ADE80"
+format = "[$symbol($version)]($style) "
+detect_files = ["package.json", ".node-version", ".nvmrc"]
+detect_folders = ["node_modules"]
+
+# ─── Bun (使ってるなら) ───────────────────────────────────────
+[bun]
+symbol = "🍞 "
+style = "#FFB454"
+format = "[$symbol($version)]($style) "
+
+# ─── Python (pyodbc / Access連携用) ────────────────────────────
+[python]
+symbol = " "
+style = "#FCD34D"
+format = "[$symbol(${version} )(\\($virtualenv\\) )]($style)"
+
+# ─── Rust (ccmuxの将来カスタム用) ──────────────────────────────
+[rust]
+symbol = " "
+style = "#FB7185"
+format = "[$symbol($version)]($style) "
+
+# ─── Package version (package.json) ────────────────────────────
+[package]
+symbol = "󰏗 "
+style = "#A78BFA"
+format = "[$symbol$version]($style) "
+disabled = false
+
+# ─── Claude Code 起動検出 (右側に控えめに) ─────────────────────
+[custom.custom_claude]
+when = 'pgrep -f "claude(\s|$)" >/dev/null 2>&1'
+command = 'printf "claude"'
+format = "[ 󱙺 $output ](bold #0A0E1A bg:#D97757) "
+shell = ["sh", "--norc", "--noprofile"]
+
+# ─── 時刻 ──────────────────────────────────────────────────────
+[time]
+disabled = false
+time_format = "%H:%M"
+style = "#8B92A8"
+format = "[ $time]($style)"
+
+# ─── コマンド実行時間 (右プロンプト) ───────────────────────────
+[cmd_duration]
+min_time = 2_000
+style = "#FFB454"
+format = "[ $duration]($style)"
+
+# ─── Fill (右寄せのためのスペーサー) ───────────────────────────
+[fill]
+symbol = " "
+
+# ─── 改行 / プロンプト文字 ─────────────────────────────────────
+[line_break]
+disabled = false
+
+[character]
+success_symbol = "[❯](bold #00D9FF)"
+error_symbol = "[❯](bold #FB7185)"
+vimcmd_symbol = "[❮](bold #4ADE80)"
