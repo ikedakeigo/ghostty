@@ -51,3 +51,7 @@ command -v lazygit &>/dev/null && alias lg='lazygit'
 #   rg は既定で .gitignore を無視し隠しファイルも探さない。-r/-E などの
 #   フラグ体系も grep と異なるため、alias にすると「grep のつもりで打った
 #   コマンドが黙って別の結果を返す」事故になる。rg は rg として使う。
+
+# ─── fzf ナビゲーション（cdi / ops / kgh など）─────────────────
+# 一覧は `kgh`（Alt+H）。中身は同じフォルダの nav.zsh。
+[[ -f ${${(%):-%x}:A:h}/nav.zsh ]] && source ${${(%):-%x}:A:h}/nav.zsh

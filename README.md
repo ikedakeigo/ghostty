@@ -28,6 +28,8 @@ Ghostty + herdr + zsh を「AIコーディングエージェントを複数走�
 | `config/ghostty/keybinds.conf` | `~/.config/ghostty/keybinds.conf` |
 | `config/kg-nocturne/kg-nocturne.zsh` | `~/.config/kg-nocturne/kg-nocturne.zsh` |
 | `config/kg-nocturne/tools.zsh` | `~/.config/kg-nocturne/tools.zsh` |
+| `config/kg-nocturne/nav.zsh` | `~/.config/kg-nocturne/nav.zsh`（tools.zsh から読み込み） |
+| `config/kg-nocturne/cdi-bookmarks.example` | `~/.config/kg-nocturne/cdi-bookmarks` の書き方の例（実体は git 管理外） |
 | `config/starship/starship.toml` | `~/.config/starship.toml` |
 | `home/zshrc` | `~/.zshrc` |
 | `git/delta.gitconfig` | `~/.gitconfig` に include or 個別設定 |
@@ -130,6 +132,25 @@ Ctrl 系は一切バインドしない。`ctrl+b` は herdr、`ctrl+d`/`ctrl+w` 
 | 履歴をあいまい検索 | `ctrl+r` |
 | ファイル選択して挿入 | `ctrl+t` |
 | ディレクトリを選んで cd | `alt+c`（左 Option） |
+
+### zsh（fzf ナビゲーション: `nav.zsh`）
+
+**迷ったら `kgh`（`alt+h`）**。全コマンドの一覧が出て、選んで Enter でそのまま実行できる（`ctrl+e` ならコマンドラインに入れて引数を足せる）。
+
+| 分類 | コマンド | キー | 内容 |
+|---|---|---|---|
+| 移動 | `cdi [語]` | `alt+j` | 作業フォルダ一覧（git リポジトリ自動検出 ＋ 📌 ブックマーク、zoxide のよく行く順）から選んで cd。中で `ctrl+o` 中へ潜る / `ctrl+u` 一覧に戻る / `alt+o` Orca で開く |
+| 移動 | `cdi-add` / `cdi-rm` | | ブックマークの追加 / 選んで削除 |
+| 移動 | `cdr` / `up [n]` | | git ルートへ / 親フォルダを選んで上がる |
+| Orca | `ops` | `alt+o` | Orca の全ワークスペースの進行状況（エージェント状態・PR・未読）。Enter で Orca のその画面へ / `alt+c` でそこへ cd / `ctrl+r` 更新 |
+| Orca | `oo [パス]` | | 今いるプロジェクトを Orca で開く（未登録なら登録してから） |
+| Git | `gco` | | ブランチを選んで切り替え（リモートは追跡ブランチを作成） |
+| 開発 | `npr` | | package.json の scripts を選んで実行（bun / pnpm / yarn / npm 自動判別） |
+| 開発 | `fport` / `fkill` | | LISTEN ポート一覧（Enter でブラウザ / `ctrl+x` で停止）/ プロセスを選んで停止 |
+
+- 自動検出の対象は `KG_CDI_ROOTS`（既定 `~/仕事_Work ~/dev`）。`.zshrc` で `KG_CDI_ROOTS=(~/a ~/b)` と上書きできる
+- Orca のフォルダ型ワークスペースは CLI から直接開けない（Orca 側の仕様）ため、Orca を前面に出してサイドバーから選ぶ案内になる
+- コマンドを足したら `nav.zsh` の `KG_NAV_HELP` に 1 行足すと `kgh` に出る
 
 ---
 
